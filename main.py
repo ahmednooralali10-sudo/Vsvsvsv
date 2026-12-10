@@ -191,8 +191,7 @@ async def HELLXbuild_chat_message(uid, owner_uid, message, timestamp, key, iv, n
     fields = {1: 1, 2: {1: uid, 2: owner_uid, 4: message, 5: timestamp, 7: 6,
              9: {1: name, 2: get_randm_avatar(), 3: 901000029, 4: 330,
                  5: 801043518, 7: 2, 10: 1, 12: 0, 13: {1: 2},
-                 14: {1: uid, 2: 8, 3: "\u0010\u0015\b
-\u000b\u0013\f\u000f\u0011\u0004\u0007\u0002\u0003\r\u000e\u0012\u0001\u0005\u0006"}},
+                 14: {1: uid, 2: 8, 3: "\x10\x15\x08\x0a\x0b\x13\x0c\x0f\x11\x04\x07\x02\x03\x0d\x0e\x12\x01\x05\x06"}},
              10: "en", 13: {3: 1}, 14: ""}}
     return HELLXgenerate_packet(HELLXcreate_proto(fields).hex(), '1215', key, iv)
 
@@ -265,18 +264,12 @@ def build_ob55_online_auth(account_uid, token, kts, key, iv):
 
 
 async def JoinSq_original(code, K, V):
-    skinz = {1: 4, 2: {4: "\u0001\u0007\t
-\u000b\u0012\u0019 '", 5: str(code), 6: 6, 8: 1,
+    skinz = {1: 4, 2: {4: "\x01\x07\t\n\x0b\x12\x19 '", 5: str(code), 6: 6, 8: 1,
         9: {1: "08FFF3BE903F27DF0203110111110000006B0003006800169194106F13CF106E4676251411010404dfe9e8b5ca3ca4f96a3119c00000004f03060301cacfa16d", 2: 130,
-            3: "tY_S\u0013\b\u0001M\u0002\u0000T\u0000\u0005\u000e\b\t\u0002\u0000\u0003U\u0003\u0001V\u000fR\u000e\tRQ\u0002\u0004\u0005US\u0003XS\u0005\u0001\u0002\u0011\u0001\u0002JuTAEN\u001e\u0002\u001c\u0002\u001f\u0013\b\u0003M\u001cDbz_Q@}p_QOgsC\u001dYVI\u0004UAAj_ga\u0004\u0012\u0000K\u001d\u0007_t\u0019b\bCx\u0002UeGat\u001fTTCBLER`\u0006\u0001\r\f\u0012\u0006\u0005N^^\u0002acH~r\u0004_\u0003RO|\u000bcd_@~`Rnqrgh
-\u0015
-L\\Nh\u0000~G\u000et\u0000eb]VQ\u0006t^F[ZIGxCdZD\u000b\u0011\u0002OA~LP@\u000fcSDyATQApaT^{|wa]\\\u0001E\u000f\u0013
-Jfxve}\u0004J\u0003c{YL\u0007^^yDYQf\bhe\u0005_wg\r\u0010\u0007\bEHpX@||\u0002Z\uTGyA\u0001JP\u0005t~VkTE\u0000J\\\u000b\u0013
-Mr\u0018zTzK}qE]vnvwROuheYvwduvQ\r\u001a\u0005M\u0006z\u001dfXfzvHFc~dXUz}O\u001aB\u0005t\u0002i\u001co_\u0004\u0012\u0003\u0007J\u0006b\u0003\u000eqlfvbEstgu~wB\u0001v@`yI\u0002ZPx\f\u0014\u0003NR\u0002yBZvuD_cd\u0004q]lH]\u0007bD}pCe\t\u0004t
-",
-            4: "w^_R", 6: 11, 7: "\u0014\u0004aqrg\u0015\u0013", 8: "1.132.1", 9: 3, 10: 2,
-            11: "\u0003bbSQ6wxegh9qAdV2KyoVleA17yPmYF+yTnOrl+JMknmppeUBe5ZsiHueP2mZZ4KOs6b2Ail1S9z3qIeU9hGFZ2M6PP39/zjIc/RFVPAkgDagySswMVmYaPhkzU5IqNPow2843fyQUz9xI10NdMhl1WiI4Y6wCXBotiUS9wSgujQ4j0fWXUyklCxBWo8r27hyoGSVrPdTPXFMnJJpPRRFFmWqc3fWvMg+BNfxSRJOZRSrkzG0nNvSIJ4uZB2pqAlHIPEYx7bI6zsgwUVDiLZJKTUTyuCGbOd1DegDUFfazFesTG1LJknT5WhgzCsrBIy+f2l+LeJe5DW7wEwNaHambM7ECXcJcLIhB9kJJsW0tFvXkk3HSdcQ8N1K6wjSKWhpkW0kV8Zrjj0jkhS/7AZ6T9GJRIA827YDtTorBvbx1UkXjYrqYI1nSa2GaMexGnqlurc5DE3v1R+mUBI9GqmjEPgTSYVBxyeCdQMHaMXGtspAhvkiO84ToU87sP45pylDEfFOVoc/rcmdzWeqlYPsv6txKRtIHcb0cO+MoVShoU8ZUVRDF3znbqzVrscPIfplBaa79lwvQqzRubLl9XY="},
-        11: {1: "IDC4", 2: 281, 3: "ME"}, 13: "fr", 16: "7OR\u0019", 20: "\b\u0015", 27: "\bH\u0010\u0003"}}
+            3: "tY_S\x13\x08\x01M\x02\x00T\x00\x05\x0e\x08\t\x02\x00\x03U\x03\x01V\x0fR\x0e\tRQ\x02\x04\x05US\x03XS\x05\x01\x02\x11\x01\x02JuTAEN\x1e\x02\x1c\x02\x1f\x13\x08\x03M\x1cDbz_Q@}p_QOgsC\x1dYVI\x04UAAj_ga\x04\x12\x00K\x1d\x07_t\x19b\x08Cx\x02UeGat\x1fTTCBLER`\x06\x01\r\x0c\x12\x06\x05N^^\x02acH~r\x04_\x03RO|\x0bcd_@~`Rnqrgh\x15\x0aL\\\\Nh\x00~G\x0e\x7f\x00eb]VQ\x06t^F[ZIGxCdZD\x0b\x11\x02OA~LP@\x0fcSDyATQApaT^{|wa]\\\\\x01E\x0f\x13\x0aJfxve}\x04J\x03c{YL\x07^^yDYQf\x08he\x05_wg\r\x10\x07\x08EHpX@||\x02Z\\TGyA\x01JP\x05t~VkTE\x00J\\\\\x0b\x13\x0aMr\x18zTzK}qE]vnvwROuheYvwduvQ\r\x1a\x05M\x06z\x1dfXfzvHFc~dXUz}O\x1aB\x05t\x02i\x1co_\x04\x12\x03\x07J\x06b\x03\x0eqlfvbEstgu~wB\x01v@`yI\x02ZPx\x0c\x14\x03NR\x02yBZvuD_cd\x04q]lH]\x07bD}pCe\t\x04t\x0a",
+            4: "w^_R", 6: 11, 7: "\x14\x04aqrg\x15\x13", 8: "1.132.1", 9: 3, 10: 2,
+            11: "\x03bbSQ6wxegh9qAdV2KyoVleA17yPmYF+yTnOrl+JMknmppeUBe5ZsiHueP2mZZ4KOs6b2Ail1S9z3qIeU9hGFZ2M6PP39/zjIc/RFVPAkgDagySswMVmYaPhkzU5IqNPow2843fyQUz9xI10NdMhl1WiI4Y6wCXBotiUS9wSgujQ4j0fWXUyklCxBWo8r27hyoGSVrPdTPXFMnJJpPRRFFmWqc3fWvMg+BNfxSRJOZRSrkzG0nNvSIJ4uZB2pqAlHIPEYx7bI6zsgwUVDiLZJKTUTyuCGbOd1DegDUFfazFesTG1LJknT5WhgzCsrBIy+f2l+LeJe5DW7wEwNaHambM7ECXcJcLIhB9kJJsW0tFvXkk3HSdcQ8N1K6wjSKWhpkW0kV8Zrjj0jkhS/7AZ6T9GJRIA827YDtTorBvbx1UkXjYrqYI1nSa2GaMexGnqlurc5DE3v1R+mUBI9GqmjEPgTSYVBxyeCdQMHaMXGtspAhvkiO84ToU87sP45pylDEfFOVoc/rcmdzWeqlYPsv6txKRtIHcb0cO+MoVShoU8ZUVRDF3znbqzVrscPIfplBaa79lwvQqzRubLl9XY="},
+        11: {1: "IDC4", 2: 281, 3: "ME"}, 13: "fr", 16: "7OR\x19", 20: "\x08\x15", 27: "\x08H\x10\x03"}}
     return await GeneRaTePk((await CrEaTe_ProTo(skinz)).hex(), '0515', K, V)
 
 
@@ -1115,10 +1108,8 @@ class VoicePlayer:
             await self._send_chat_message(f"[FF0000][b][i]Download failed: {str(e)[:120]}[/i][/b]")
             return
         await self._send_chat_message(
-            f"[FF0000][b][i]NOW PLAYING[/i][/b]
-"
-            f"[00BFFF][b][i]{self._track_title[:45]}[/i][/b]
-"
+            f"[FF0000][b][i]NOW PLAYING[/i][/b]\n"
+            f"[00BFFF][b][i]{self._track_title[:45]}[/i][/b]\n"
             f"[FF0000][b][i]{self._track_channel[:30]}[/i][/b]")
         self._current_ogg = ogg_data
         self._track_total_frames = len(list(_ogg_opus_frames_bytes(ogg_data)))
@@ -1433,19 +1424,11 @@ async def do_login(uid, password, region_pref="ME"):
 
 WELCOME_TEXT = "[00BFFF][b][i]WELCOME TO JAGWAR x STRAVEX[/i][/b]"
 HELP_TEXT = (
-    "[FF0000][b][i]JAGWAR x STRAVEX COMMANDS[/i][/b]
-
-"
-    "[00BFFF][b][i]Ø´ØºÙ Ø£ØºÙÙØ©[/i][/b]
-"
-    "[FF0000][b][i]/voice <name>[/i][/b]
-
-"
-    "[00BFFF][b][i]Ø¥ÙÙØ§Ù Ø§ÙØ£ØºÙÙØ©[/i][/b]
-"
-    "[FF0000][b][i]/stop[/i][/b]
-
-"
+    "[FF0000][b][i]JAGWAR x STRAVEX COMMANDS[/i][/b]\n\n"
+    "[00BFFF][b][i]Ø´ØºÙ Ø£ØºÙÙØ©[/i][/b]\n"
+    "[FF0000][b][i]/voice <name>[/i][/b]\n\n"
+    "[00BFFF][b][i]Ø¥ÙÙØ§Ù Ø§ÙØ£ØºÙÙØ©[/i][/b]\n"
+    "[FF0000][b][i]/stop[/i][/b]\n\n"
     "[00BFFF][b][i]FF BOT OB55[/i][/b]"
 )
 
@@ -1757,8 +1740,7 @@ class SquadBot:
         v._track_title = item["title"]
         v._track_channel = item.get("channel", "")
         await self.say(
-            f"[FF0000][b][i]{item['title'][:50]}[/i][/b]
-"
+            f"[FF0000][b][i]{item['title'][:50]}[/i][/b]\n"
             f"[00BFFF][b][i]{_fmt(item.get('duration'))} â¢ {item.get('channel', '')[:30]}[/i][/b]")
         asyncio.create_task(self._play_voice(item["url"]))
 
@@ -1778,8 +1760,7 @@ class SquadBot:
             v._udp_task.cancel()
             v._stopped_frame = v._track_current_frame
             await self.say(
-                f"[FF0000][b][i]ØªÙ Ø¥ÙÙØ§Ù Ø§ÙØªØ´ØºÙÙ[/i][/b]
-"
+                f"[FF0000][b][i]ØªÙ Ø¥ÙÙØ§Ù Ø§ÙØªØ´ØºÙÙ[/i][/b]\n"
                 f"[00BFFF][b][i]{v._track_title}[/i][/b]")
         else:
             await self.say("[FF0000][b][i]ÙØ§ ÙÙ Ø´Ù Ø´ØºØ§Ù[/i][/b]")
