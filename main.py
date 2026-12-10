@@ -1890,6 +1890,5 @@ def join():
 
 
 if __name__ == "__main__":
-    async_loop.run(account_pool.load_and_connect())
-    port = int(os.environ.get("PORT", 8000))
-    app.run(host="0.0.0.0", port=port, threaded=True)
+    threading.Thread(target=lambda: async_loop.run(account_pool.load_and_connect()), daemon=True).start()
+    app.run(host="0.0.0.0", port=8000, threaded=True)
