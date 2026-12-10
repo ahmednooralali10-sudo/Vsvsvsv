@@ -191,7 +191,8 @@ async def HELLXbuild_chat_message(uid, owner_uid, message, timestamp, key, iv, n
     fields = {1: 1, 2: {1: uid, 2: owner_uid, 4: message, 5: timestamp, 7: 6,
              9: {1: name, 2: get_randm_avatar(), 3: 901000029, 4: 330,
                  5: 801043518, 7: 2, 10: 1, 12: 0, 13: {1: 2},
-                 14: {1: uid, 2: 8, 3: "\u0010\u0015\b\n\u000b\u0013\f\u000f\u0011\u0004\u0007\u0002\u0003\r\u000e\u0012\u0001\u0005\u0006"}},
+                 14: {1: uid, 2: 8, 3: "\u0010\u0015\b
+\u000b\u0013\f\u000f\u0011\u0004\u0007\u0002\u0003\r\u000e\u0012\u0001\u0005\u0006"}},
              10: "en", 13: {3: 1}, 14: ""}}
     return HELLXgenerate_packet(HELLXcreate_proto(fields).hex(), '1215', key, iv)
 
@@ -264,9 +265,15 @@ def build_ob55_online_auth(account_uid, token, kts, key, iv):
 
 
 async def JoinSq_original(code, K, V):
-    skinz = {1: 4, 2: {4: "\u0001\u0007\t\n\u000b\u0012\u0019 '", 5: str(code), 6: 6, 8: 1,
+    skinz = {1: 4, 2: {4: "\u0001\u0007\t
+\u000b\u0012\u0019 '", 5: str(code), 6: 6, 8: 1,
         9: {1: "08FFF3BE903F27DF0203110111110000006B0003006800169194106F13CF106E4676251411010404dfe9e8b5ca3ca4f96a3119c00000004f03060301cacfa16d", 2: 130,
-            3: "tY_S\u0013\b\u0001M\u0002\u0000T\u0000\u0005\u000e\b\t\u0002\u0000\u0003U\u0003\u0001V\u000fR\u000e\tRQ\u0002\u0004\u0005US\u0003XS\u0005\u0001\u0002\u0011\u0001\u0002JuTAEN\u001e\u0002\u001c\u0002\u001f\u0013\b\u0003M\u001cDbz_Q@}p_QOgsC\u001dYVI\u0004UAAj_ga\u0004\u0012\u0000K\u001d\u0007_t\u0019b\bCx\u0002UeGat\u001fTTCBLER`\u0006\u0001\r\f\u0012\u0006\u0005N^^\u0002acH~r\u0004_\u0003RO|\u000bcd_@~`Rnqrgh\n\u0015\nL\\Nh\u0000~G\u000et\u0000eb]VQ\u0006t^F[ZIGxCdZD\u000b\u0011\u0002OA~LP@\u000fcSDyATQApaT^{|wa]\\\u0001E\u000f\u0013\nJfxve}\u0004J\u0003c{YL\u0007^^yDYQf\bhe\u0005_wg\r\u0010\u0007\bEHpX@||\u0002Z\\uTGyA\u0001JP\u0005t~VkTE\u0000J\\\u000b\u0013\nMr\u0018zTzK}qE]vnvwROuheYvwduvQ\r\u001a\u0005M\u0006z\u001dfXfzvHFc~dXUz}O\u001aB\u0005t\u0002i\u001co_\u0004\u0012\u0003\u0007J\u0006b\u0003\u000eqlfvbEstgu~wB\u0001v@`yI\u0002ZPx\f\u0014\u0003NR\u0002yBZvuD_cd\u0004q]lH]\u0007bD}pCe\t\u0004t\n",
+            3: "tY_S\u0013\b\u0001M\u0002\u0000T\u0000\u0005\u000e\b\t\u0002\u0000\u0003U\u0003\u0001V\u000fR\u000e\tRQ\u0002\u0004\u0005US\u0003XS\u0005\u0001\u0002\u0011\u0001\u0002JuTAEN\u001e\u0002\u001c\u0002\u001f\u0013\b\u0003M\u001cDbz_Q@}p_QOgsC\u001dYVI\u0004UAAj_ga\u0004\u0012\u0000K\u001d\u0007_t\u0019b\bCx\u0002UeGat\u001fTTCBLER`\u0006\u0001\r\f\u0012\u0006\u0005N^^\u0002acH~r\u0004_\u0003RO|\u000bcd_@~`Rnqrgh
+\u0015
+L\\Nh\u0000~G\u000et\u0000eb]VQ\u0006t^F[ZIGxCdZD\u000b\u0011\u0002OA~LP@\u000fcSDyATQApaT^{|wa]\\\u0001E\u000f\u0013
+Jfxve}\u0004J\u0003c{YL\u0007^^yDYQf\bhe\u0005_wg\r\u0010\u0007\bEHpX@||\u0002Z\uTGyA\u0001JP\u0005t~VkTE\u0000J\\\u000b\u0013
+Mr\u0018zTzK}qE]vnvwROuheYvwduvQ\r\u001a\u0005M\u0006z\u001dfXfzvHFc~dXUz}O\u001aB\u0005t\u0002i\u001co_\u0004\u0012\u0003\u0007J\u0006b\u0003\u000eqlfvbEstgu~wB\u0001v@`yI\u0002ZPx\f\u0014\u0003NR\u0002yBZvuD_cd\u0004q]lH]\u0007bD}pCe\t\u0004t
+",
             4: "w^_R", 6: 11, 7: "\u0014\u0004aqrg\u0015\u0013", 8: "1.132.1", 9: 3, 10: 2,
             11: "\u0003bbSQ6wxegh9qAdV2KyoVleA17yPmYF+yTnOrl+JMknmppeUBe5ZsiHueP2mZZ4KOs6b2Ail1S9z3qIeU9hGFZ2M6PP39/zjIc/RFVPAkgDagySswMVmYaPhkzU5IqNPow2843fyQUz9xI10NdMhl1WiI4Y6wCXBotiUS9wSgujQ4j0fWXUyklCxBWo8r27hyoGSVrPdTPXFMnJJpPRRFFmWqc3fWvMg+BNfxSRJOZRSrkzG0nNvSIJ4uZB2pqAlHIPEYx7bI6zsgwUVDiLZJKTUTyuCGbOd1DegDUFfazFesTG1LJknT5WhgzCsrBIy+f2l+LeJe5DW7wEwNaHambM7ECXcJcLIhB9kJJsW0tFvXkk3HSdcQ8N1K6wjSKWhpkW0kV8Zrjj0jkhS/7AZ6T9GJRIA827YDtTorBvbx1UkXjYrqYI1nSa2GaMexGnqlurc5DE3v1R+mUBI9GqmjEPgTSYVBxyeCdQMHaMXGtspAhvkiO84ToU87sP45pylDEfFOVoc/rcmdzWeqlYPsv6txKRtIHcb0cO+MoVShoU8ZUVRDF3znbqzVrscPIfplBaa79lwvQqzRubLl9XY="},
         11: {1: "IDC4", 2: 281, 3: "ME"}, 13: "fr", 16: "7OR\u0019", 20: "\b\u0015", 27: "\bH\u0010\u0003"}}
@@ -1108,8 +1115,10 @@ class VoicePlayer:
             await self._send_chat_message(f"[FF0000][b][i]Download failed: {str(e)[:120]}[/i][/b]")
             return
         await self._send_chat_message(
-            f"[FF0000][b][i]NOW PLAYING[/i][/b]\n"
-            f"[00BFFF][b][i]{self._track_title[:45]}[/i][/b]\n"
+            f"[FF0000][b][i]NOW PLAYING[/i][/b]
+"
+            f"[00BFFF][b][i]{self._track_title[:45]}[/i][/b]
+"
             f"[FF0000][b][i]{self._track_channel[:30]}[/i][/b]")
         self._current_ogg = ogg_data
         self._track_total_frames = len(list(_ogg_opus_frames_bytes(ogg_data)))
@@ -1424,11 +1433,19 @@ async def do_login(uid, password, region_pref="ME"):
 
 WELCOME_TEXT = "[00BFFF][b][i]WELCOME TO JAGWAR x STRAVEX[/i][/b]"
 HELP_TEXT = (
-    "[FF0000][b][i]JAGWAR x STRAVEX COMMANDS[/i][/b]\n\n"
-    "[00BFFF][b][i]Ø´ØºÙ Ø£ØºÙÙØ©[/i][/b]\n"
-    "[FF0000][b][i]/voice <name>[/i][/b]\n\n"
-    "[00BFFF][b][i]Ø¥ÙÙØ§Ù Ø§ÙØ£ØºÙÙØ©[/i][/b]\n"
-    "[FF0000][b][i]/stop[/i][/b]\n\n"
+    "[FF0000][b][i]JAGWAR x STRAVEX COMMANDS[/i][/b]
+
+"
+    "[00BFFF][b][i]Ø´ØºÙ Ø£ØºÙÙØ©[/i][/b]
+"
+    "[FF0000][b][i]/voice <name>[/i][/b]
+
+"
+    "[00BFFF][b][i]Ø¥ÙÙØ§Ù Ø§ÙØ£ØºÙÙØ©[/i][/b]
+"
+    "[FF0000][b][i]/stop[/i][/b]
+
+"
     "[00BFFF][b][i]FF BOT OB55[/i][/b]"
 )
 
@@ -1515,22 +1532,58 @@ class SquadBot:
                                  ext_region=self.region.lower()[:2], send_chat=self.say)
         self.voice.configure(r.get("login_data_raw"), self.region)
 
+    def _writer_ready(self, writer):
+        if self.closed or writer is None:
+            return False
+        try:
+            if writer.is_closing():
+                return False
+            transport = getattr(writer, "transport", None)
+            if transport is not None and transport.is_closing():
+                return False
+            return True
+        except Exception:
+            return False
+
+    async def _safe_write(self, writer, data):
+        if not self._writer_ready(writer):
+            return False
+        try:
+            writer.write(data)
+            await writer.drain()
+            return True
+        except (ConnectionError, OSError, asyncio.CancelledError) as e:
+            log.warning(f"socket write failed for {self.uid}: {e}")
+            return False
+
     async def _keepalive(self, writer):
         try:
-            while not self.closed and not writer.transport.is_closing():
+            while not self.closed and self._writer_ready(writer):
                 await asyncio.sleep(5)
-                try:
-                    writer.write(bytes.fromhex("0201"))
-                    await writer.drain()
-                except Exception:
+                ok = await self._safe_write(writer, bytes.fromhex("0201"))
+                if not ok:
                     break
         except asyncio.CancelledError:
             pass
 
     async def join(self, team_code, timeout=12):
+        if self.closed or not self._writer_ready(self.online_w):
+            try:
+                await self.connect()
+            except Exception as e:
+                log.warning(f"reconnect before join failed for {self.uid}: {e}")
+                return False
         self._joined.clear()
-        self.online_w.write(await JoinSq_original(str(team_code), self.key, self.iv))
-        await self.online_w.drain()
+        sent = await self._safe_write(self.online_w, await JoinSq_original(str(team_code), self.key, self.iv))
+        if not sent:
+            try:
+                await self.connect()
+                sent = await self._safe_write(self.online_w, await JoinSq_original(str(team_code), self.key, self.iv))
+            except Exception as e:
+                log.warning(f"retry join write failed for {self.uid}: {e}")
+                return False
+        if not sent:
+            return False
         try:
             await asyncio.wait_for(self._joined.wait(), timeout)
             return True
@@ -1546,8 +1599,7 @@ class SquadBot:
             self.owner_uid = self.uid
         self._joined.set()
         try:
-            self.chat_w.write(HELLXbuild_chat_auth(self.owner_uid, str(self.chat_region_id), self.key, self.iv))
-            await self.chat_w.drain()
+            await self._safe_write(self.chat_w, HELLXbuild_chat_auth(self.owner_uid, str(self.chat_region_id), self.key, self.iv))
         except Exception as e:
             log.warning(f"chat auth failed: {e}")
         if self.voice:
@@ -1561,8 +1613,7 @@ class SquadBot:
 
     async def leave(self):
         try:
-            self.online_w.write(await ExiT(None, self.key, self.iv))
-            await self.online_w.drain()
+            await self._safe_write(self.online_w, await ExiT(None, self.key, self.iv))
         except Exception:
             pass
         self._reset_team()
@@ -1635,8 +1686,7 @@ class SquadBot:
             self._last_invite = code
             try:
                 owner = int(f5.get("1", self.uid))
-                self.online_w.write(await MahirAccepted(owner, code, self.key, self.iv, self.region))
-                await self.online_w.drain()
+                await self._safe_write(self.online_w, await MahirAccepted(owner, code, self.key, self.iv, self.region))
             except Exception as e:
                 log.warning(f"accept invite failed: {e}")
         if not self.voice_region_id and f5.get("17"):
@@ -1655,14 +1705,13 @@ class SquadBot:
         asyncio.create_task(self.handle_command(message.strip(), sender))
 
     async def say(self, message):
-        if not self.chat_w or self.chat_w.transport.is_closing():
+        if not self._writer_ready(self.chat_w):
             return
         try:
             owner = self.owner_uid or self.uid
             pkt = await HELLXbuild_chat_message(self.uid, owner, message,
                                                 int(time.time()), self.key, self.iv, name=self.name)
-            self.chat_w.write(pkt)
-            await self.chat_w.drain()
+            await self._safe_write(self.chat_w, pkt)
         except Exception as e:
             log.warning(f"send failed: {e}")
 
@@ -1708,7 +1757,8 @@ class SquadBot:
         v._track_title = item["title"]
         v._track_channel = item.get("channel", "")
         await self.say(
-            f"[FF0000][b][i]{item['title'][:50]}[/i][/b]\n"
+            f"[FF0000][b][i]{item['title'][:50]}[/i][/b]
+"
             f"[00BFFF][b][i]{_fmt(item.get('duration'))} â¢ {item.get('channel', '')[:30]}[/i][/b]")
         asyncio.create_task(self._play_voice(item["url"]))
 
@@ -1728,7 +1778,8 @@ class SquadBot:
             v._udp_task.cancel()
             v._stopped_frame = v._track_current_frame
             await self.say(
-                f"[FF0000][b][i]ØªÙ Ø¥ÙÙØ§Ù Ø§ÙØªØ´ØºÙÙ[/i][/b]\n"
+                f"[FF0000][b][i]ØªÙ Ø¥ÙÙØ§Ù Ø§ÙØªØ´ØºÙÙ[/i][/b]
+"
                 f"[00BFFF][b][i]{v._track_title}[/i][/b]")
         else:
             await self.say("[FF0000][b][i]ÙØ§ ÙÙ Ø´Ù Ø´ØºØ§Ù[/i][/b]")
@@ -1741,9 +1792,8 @@ class SquadBot:
         for w in (self.online_w, self.chat_w):
             if w:
                 try:
-                    if w is self.online_w and not w.transport.is_closing():
-                        w.write(await ExiT(None, self.key, self.iv))
-                        await w.drain()
+                    if w is self.online_w and self._writer_ready(w):
+                        await self._safe_write(w, await ExiT(None, self.key, self.iv))
                 except Exception:
                     pass
                 try:
@@ -1858,7 +1908,11 @@ async def run_join(team_code):
         return False
     if getattr(bot, "in_team", False):
         return True
-    joined = await bot.join(team_code)
+    try:
+        joined = await bot.join(team_code)
+    except (ConnectionError, OSError) as e:
+        log.warning(f"run_join connection error for {team_code}: {e}")
+        return False
     if not joined:
         return False
     await asyncio.sleep(2)
@@ -1878,7 +1932,11 @@ def join():
                         "team_code": team_code, "DEV": DEV_NAME}), 400
     try:
         success = async_loop.run(run_join(team_code))
-    except Exception as e:
+    except (ConnectionError, OSError):
+        log.warning("join socket error")
+        return jsonify({"success": False, "message": "Failed",
+                        "team_code": team_code, "DEV": DEV_NAME}), 502
+    except Exception:
         log.exception("join error")
         return jsonify({"success": False, "message": "Failed",
                         "team_code": team_code, "DEV": DEV_NAME}), 500
@@ -1890,5 +1948,6 @@ def join():
 
 
 if __name__ == "__main__":
-    threading.Thread(target=lambda: async_loop.run(account_pool.load_and_connect()), daemon=True).start()
-    app.run(host="0.0.0.0", port=8000, threaded=True)
+    async_loop.run(account_pool.load_and_connect())
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host="0.0.0.0", port=port, threaded=True)
